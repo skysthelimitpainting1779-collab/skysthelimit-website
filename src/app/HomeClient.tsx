@@ -211,8 +211,7 @@ export default function HomeClient() {
             </div>
           </div>
           <figure className="border border-white/20">
-            <ResponsiveImage src="/images/site/mobile-wet-abrasive-blasting.webp" alt="Illustration of two green wet abrasive blasting pots in a workshop" width={1440} height={810} sizes="(min-width: 1536px) 686px, (min-width: 1024px) calc(50vw - 66px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" className="aspect-video w-full object-cover" />
-            <figcaption className="px-4 py-3 text-xs text-[#C8D7E6]">Equipment illustration based on Sky’s reference photo.</figcaption>
+            <ResponsiveImage src="/images/site/wet-abrasive-blasting-equipment.webp" alt="Two green wet abrasive blasting pots with hoses" width={1440} height={810} sizes="(min-width: 1536px) 686px, (min-width: 1024px) calc(50vw - 66px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" className="aspect-video w-full object-cover" />
           </figure>
         </div>
       </section>

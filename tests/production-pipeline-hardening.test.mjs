@@ -116,3 +116,16 @@ test('production smoke rejects a reachable homepage that predates the blasting r
     fetchImpl: async () => new Response("<h1>Sky's the Limit Painting</h1>"),
   }), /missing release markers.*mobile-wet-abrasive-blasting/);
 });
+
+test('production smoke rejects the previous blasting visual', async () => {
+  const { checkSite, DEFAULT_ROUTES } = await import('../scripts/smoke-site.mjs');
+  const homepage = (image) => `Sky's the Limit Painting<section id="mobile-wet-abrasive-blasting">
+    <img src="/images/site/${image}"><a href="/commercial/blasting-quote">Request a blasting quote</a></section>`;
+  const verify = (image) => checkSite({
+    baseUrl: 'https://example.com',
+    routes: [DEFAULT_ROUTES[0]],
+    fetchImpl: async () => new Response(homepage(image)),
+  });
+  await assert.rejects(verify('mobile-wet-abrasive-blasting.webp'), /missing release markers.*wet-abrasive-blasting-equipment/);
+  await verify('wet-abrasive-blasting-equipment.webp');
+});
