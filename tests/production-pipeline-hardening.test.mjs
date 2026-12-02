@@ -107,3 +107,12 @@ test('site smoke runner forwards Vercel automation headers without replacing def
   assert.equal(requestHeaders['x-vercel-protection-bypass'], 'secret-value');
   assert.equal(requestHeaders['x-vercel-set-bypass-cookie'], 'true');
 });
+
+test('production smoke rejects a reachable homepage that predates the blasting release', async () => {
+  const { checkSite, DEFAULT_ROUTES } = await import('../scripts/smoke-site.mjs');
+  await assert.rejects(checkSite({
+    baseUrl: 'https://example.com',
+    routes: [DEFAULT_ROUTES[0]],
+    fetchImpl: async () => new Response("<h1>Sky's the Limit Painting</h1>"),
+  }), /missing release markers.*mobile-wet-abrasive-blasting/);
+});

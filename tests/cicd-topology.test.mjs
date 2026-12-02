@@ -86,7 +86,8 @@ test('security workflow consolidates CodeQL, dependency review, and npm audit', 
   assert.match(security, /actions\/dependency-review-action@/);
   assert.match(security, /fail-on-severity:\s*moderate/);
   assert.match(security, /npm ci --ignore-scripts/);
-  assert.match(security, /npm audit --audit-level=high/);
+  assert.match(security, /node scripts\/locked-dependency-audit\.mjs/);
+  assert.match(read('scripts/locked-dependency-audit.mjs'), /audit-level=high/);
   assert.match(security, /schedule:/);
 });
 
