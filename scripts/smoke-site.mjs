@@ -4,7 +4,7 @@ export const DEFAULT_ROUTES = [
   {
     path: '/',
     contains: "Sky's the Limit Painting",
-    containsAll: ['id="mobile-wet-abrasive-blasting"', 'mobile-wet-abrasive-blasting.webp', 'href="/commercial/blasting-quote"'],
+    containsAll: ['id="mobile-wet-abrasive-blasting"', 'wet-abrasive-blasting-equipment.webp', 'href="/commercial/blasting-quote"'],
     notContains: ['SPEC CALIBRATOR', 'Heatmap: OFF'],
   },
   { path: '/estimate' },
