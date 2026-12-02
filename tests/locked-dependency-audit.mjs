@@ -27,3 +27,10 @@ test('dependency gate follows transitive findings and refuses an unexplained hig
   assert.equal(evaluateAudit(report({ leaf: residual, indirect }, 2), 1).blockers.size, 0);
   assert.throws(() => evaluateAudit(report({ leaf: residual, indirect: { ...indirect, via: ['missing'] } }, 2), 1));
 });
+test('documented exception never masks count drift or a broken edge', () => {
+  const residual = entry('GHSA-vfj7-8cjw-p6xm');
+  assert.throws(() => evaluateAudit(report({ braces: residual }, 2), 1), /counts do not match/);
+  assert.throws(() => evaluateAudit(report({}, -1), 1), /usable dependency report/);
+  assert.throws(() => evaluateAudit(report({ braces: { ...residual, via: [...residual.via, 'missing'] } }, 1), 1), /Missing advisory/);
+  assert.throws(() => evaluateAudit(report({ braces: { ...residual, via: [...residual.via, {}] } }, 1), 1), /Malformed advisory/);
+});

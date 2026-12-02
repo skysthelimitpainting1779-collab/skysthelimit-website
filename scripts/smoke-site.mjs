@@ -4,9 +4,11 @@ export const DEFAULT_ROUTES = [
   {
     path: '/',
     contains: "Sky's the Limit Painting",
+    containsAll: ['id="mobile-wet-abrasive-blasting"', 'mobile-wet-abrasive-blasting.webp', 'href="/commercial/blasting-quote"'],
     notContains: ['SPEC CALIBRATOR', 'Heatmap: OFF'],
   },
   { path: '/estimate' },
+  { path: '/commercial/blasting-quote', containsAll: ['Request a blasting quote.', 'Wet Abrasive Blasting'] },
   { path: '/contact' },
   { path: '/projects', contains: 'Real surfaces. Real finish.' },
   { path: '/robots.txt', contains: 'Sitemap:' },
@@ -57,11 +59,12 @@ export async function checkSite({
       const hasExpectedContent = route.contains
         ? body.includes(route.contains)
         : true;
+      const missingMarkers = (route.containsAll || []).filter((text) => !body.includes(text));
       const prohibitedContent = (route.notContains || []).filter((text) =>
         body.includes(text),
       );
       const ok =
-        response.ok && hasExpectedContent && prohibitedContent.length === 0;
+        response.ok && hasExpectedContent && missingMarkers.length === 0 && prohibitedContent.length === 0;
 
       results.push({
         path: route.path,
@@ -73,6 +76,8 @@ export async function checkSite({
         failures.push(`${route.path} returned HTTP ${response.status}`);
       } else if (!hasExpectedContent) {
         failures.push(`${route.path} did not contain ${JSON.stringify(route.contains)}`);
+      } else if (missingMarkers.length > 0) {
+        failures.push(`${route.path} is missing release markers: ${missingMarkers.join(', ')}`);
       } else if (prohibitedContent.length > 0) {
         failures.push(
           `${route.path} still contains retired internal UI: ${prohibitedContent.join(', ')}`,

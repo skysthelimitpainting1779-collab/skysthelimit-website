@@ -206,7 +206,7 @@ export default function HomeClient() {
             <p className="mt-6 max-w-[34rem] text-base leading-7 text-[#C8D7E6]">Remove rust and failing coatings from bollards, gates, railings, and sign supports. Request surface prep only or a written scope that includes primer and repainting.</p>
             <p className="mt-3 max-w-[34rem] text-sm leading-6 text-[#C8D7E6]">Send photos, dimensions, your city, and your target date. We review access, existing coatings, and containment before quoting.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <PublicCtaLink href="#walkthrough" variant="default" track="abrasive_blasting_quote">Request a blasting quote</PublicCtaLink>
+              <PublicCtaLink href="/commercial/blasting-quote" variant="default" track="abrasive_blasting_quote">Request a blasting quote</PublicCtaLink>
               <PublicCtaLink href="tel:+16514104196" variant="inverse" icon={null}>Call Anthony</PublicCtaLink>
             </div>
           </div>

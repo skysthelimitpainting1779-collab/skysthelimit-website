@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "^24.22.3"
   },
   "scripts": {
     "dev": "next dev --port=3000 --hostname=0.0.0.0",

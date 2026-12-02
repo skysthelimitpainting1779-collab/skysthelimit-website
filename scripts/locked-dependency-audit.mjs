@@ -6,7 +6,7 @@ const acceptedResidual = 'GHSA-vfj7-8cjw-p6xm';
 
 export function evaluateAudit(report, exitCode) {
   const counts = report?.metadata?.vulnerabilities;
-  if (report?.error || !counts || !Number.isInteger(counts.high) || !Number.isInteger(counts.critical) ||
+  if (report?.error || !counts || !Number.isInteger(counts.high) || !Number.isInteger(counts.critical) || counts.high < 0 || counts.critical < 0 ||
       !report.vulnerabilities || Array.isArray(report.vulnerabilities) ||
       typeof report.vulnerabilities !== 'object' || ![0, 1].includes(exitCode)) {
     throw new Error('npm audit did not return a usable dependency report.');
@@ -15,13 +15,21 @@ export function evaluateAudit(report, exitCode) {
   const blockers = new Map();
   let documentedResidualFound = false;
   const dependencies = report.vulnerabilities;
-  function advisoriesFor(name, seen = new Set()) {
-    if (seen.has(name)) return [];
-    seen.add(name);
-    return (dependencies[name]?.via ?? []).flatMap((advisory) =>
-      typeof advisory === 'string' ? advisoriesFor(advisory, seen) :
-        advisory?.url ? [advisory] : [],
-    );
+  for (const severity of ['high', 'critical']) {
+    const actual = Object.values(dependencies).filter((entry) => entry?.severity === severity).length;
+    if (counts[severity] !== actual) throw new Error('Audit severity counts do not match the report.');
+  }
+
+  function advisoriesFor(name, path = new Set()) {
+    if (path.has(name)) return [];
+    const via = dependencies[name]?.via;
+    if (!Array.isArray(via) || !via.length) throw new Error('Missing advisory details for ' + name + '.');
+    const branch = new Set(path).add(name);
+    return via.flatMap((advisory) => {
+      if (typeof advisory === 'string') return advisoriesFor(advisory, branch);
+      if (advisory && typeof advisory.url === 'string' && advisory.url.length) return [advisory];
+      throw new Error('Malformed advisory details for ' + name + '.');
+    });
   }
   for (const [name, dependency] of Object.entries(dependencies)) {
     if (!['high', 'critical'].includes(dependency.severity)) continue;

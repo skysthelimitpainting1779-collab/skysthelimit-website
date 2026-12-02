@@ -16,13 +16,14 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 interface LeadFormProps {
   source: string;
   defaultMarket?: 'Residential' | 'Commercial' | 'Public Sector';
+  defaultProjectType?: (typeof projectOptions)[number];
   compact?: boolean;
   theme?: 'dark' | 'ledger';
 }
 
 type Status = 'idle' | 'submitting' | 'sent' | 'fallback' | 'error';
 
-const projectOptions = ['Interior', 'Exterior', 'Facility', 'Striping', 'Pavement Marking', 'Other'];
+const projectOptions = ['Interior', 'Exterior', 'Facility', 'Striping', 'Pavement Marking', 'Wet Abrasive Blasting', 'Other'] as const;
 const propertyOptions = ['Single-family home', 'Townhome / condo', 'Retail / storefront', 'Office / commercial', 'Facility / public property', 'Other'];
 const timelineOptions = ['ASAP', '1-4 weeks', '1-3 months', 'Planning ahead'];
 const budgetOptions = ['Under $2,500', '$2,500-$7,500', '$7,500-$20,000', '$20,000+', 'Not sure yet'];
@@ -30,7 +31,7 @@ const contactMethods = ['Call', 'Text', 'Email'];
 
 const fieldClass = 'w-full border border-input bg-background p-4 text-foreground outline-none placeholder:text-muted-foreground transition-colors focus:border-ring text-base rounded-none';
 
-export default function LeadForm({ source, defaultMarket = 'Residential', compact = false, theme = 'dark' }: LeadFormProps) {
+export default function LeadForm({ source, defaultMarket = 'Residential', defaultProjectType, compact = false, theme = 'dark' }: LeadFormProps) {
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState('');
   const [currentStep, setCurrentStep] = useState(0);
@@ -48,7 +49,7 @@ export default function LeadForm({ source, defaultMarket = 'Residential', compac
 
   const [formData, setFormData] = useState({
     market: defaultMarket,
-    projectType: '',
+    projectType: (defaultProjectType ?? '') as string,
     propertyType: '',
     timeline: '',
     budget: '',
@@ -412,7 +413,7 @@ export default function LeadForm({ source, defaultMarket = 'Residential', compac
               setCurrentStep(0);
               setFormData({
                 market: defaultMarket,
-                projectType: '',
+                projectType: defaultProjectType ?? '',
                 propertyType: '',
                 timeline: '',
                 budget: '',
