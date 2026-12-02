@@ -1,0 +1,29 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { evaluateAudit } from '../scripts/locked-dependency-audit.mjs';
+
+function report(vulnerabilities = {}, high = 0, critical = 0) {
+  return { vulnerabilities, metadata: { vulnerabilities: { high, critical } } };
+}
+function entry(id) {
+  return { name: 'dependency', severity: 'high', via: [{ url: 'https://github.com/advisories/' + id, title: 'test advisory' }] };
+}
+test('dependency gate accepts a complete report with no high or critical finding', () => {
+  assert.equal(evaluateAudit(report(), 0).blockers.size, 0);
+});
+test('dependency gate retains only the documented exception and still blocks another finding', () => {
+  const result = evaluateAudit(report({ braces: entry('GHSA-vfj7-8cjw-p6xm'), other: entry('GHSA-aaaa-bbbb-cccc') }, 2), 1);
+  assert.equal(result.documentedResidualFound, true);
+  assert.deepEqual([...result.blockers.keys()], ['GHSA-aaaa-bbbb-cccc']);
+});
+test('dependency gate rejects inconsistent, incomplete, and registry-error reports', () => {
+  for (const pair of [[{}, 1], [{ ...report(), error: { message: 'registry unavailable' } }, 1], [report(), null], [report({}, 1), 1]]) {
+    assert.throws(() => evaluateAudit(...pair));
+  }
+});
+test('dependency gate follows transitive findings and refuses an unexplained high finding', () => {
+  const indirect = { severity: 'high', via: ['leaf'] };
+  const residual = entry('GHSA-vfj7-8cjw-p6xm');
+  assert.equal(evaluateAudit(report({ leaf: residual, indirect }, 2), 1).blockers.size, 0);
+  assert.throws(() => evaluateAudit(report({ leaf: residual, indirect: { ...indirect, via: ['missing'] } }, 2), 1));
+});
