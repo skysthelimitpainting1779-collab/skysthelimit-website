@@ -198,7 +198,7 @@ export default function HomeClient() {
         </div>
       </section>
 
-      <section id="mobile-wet-abrasive-blasting" aria-labelledby="blasting-title" className="scroll-mt-24 border-y border-white/15 bg-[#0C1E31] text-[#F6F3EB]">
+      <section id="mobile-wet-abrasive-blasting" aria-labelledby="blasting-title" className="border-y border-white/15 bg-[#0C1E31] text-[#F6F3EB]">
         <div className="mx-auto grid max-w-[96rem] items-center gap-9 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-24 xl:px-16">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.22em] text-[#FF8750]">Twin Cities commercial steel prep</p>
@@ -211,7 +211,7 @@ export default function HomeClient() {
             </div>
           </div>
           <figure className="border border-white/20">
-            <ResponsiveImage src="/images/site/mobile-wet-abrasive-blasting.webp" alt="Illustration of two green wet abrasive blasting pots in a workshop" width={1440} height={810} className="aspect-video w-full object-cover" />
+            <ResponsiveImage src="/images/site/mobile-wet-abrasive-blasting.webp" alt="Illustration of two green wet abrasive blasting pots in a workshop" width={1440} height={810} sizes="(min-width: 1536px) 686px, (min-width: 1024px) calc(50vw - 66px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" className="aspect-video w-full object-cover" />
             <figcaption className="px-4 py-3 text-xs text-[#C8D7E6]">Equipment illustration based on Sky’s reference photo.</figcaption>
           </figure>
         </div>

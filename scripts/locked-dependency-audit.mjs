@@ -52,6 +52,7 @@ export function evaluateAudit(report, exitCode) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const result = spawnSync('npm', ['audit', '--audit-level=high', '--json'], {
+      shell: process.platform === 'win32',
       encoding: 'utf8',
       maxBuffer: 128 * 1024 * 1024,
     });
