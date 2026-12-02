@@ -26,6 +26,7 @@ const scopeRows = [
   ['Exterior', 'Siding, trim, entries, decks, and fences', '/residential'],
   ['Property', 'Repaints, turnovers, and common areas', '/commercial'],
   ['Parking Lot Striping', 'Parking lots, curbs, and safety striping', '/painting-services/parking-lot-striping'],
+  ['Mobile Wet Abrasive Blasting', 'Rust and coating removal for commercial steel', '#mobile-wet-abrasive-blasting'],
 ] as const;
 
 const faqItems = [
@@ -187,13 +188,32 @@ export default function HomeClient() {
                   <p className="mt-3 max-w-[34rem] text-sm font-semibold leading-6 text-[#C8D7E6] group-hover:text-[#314457]">{surfaces}</p>
                 </dd>
                 <dd>
-                  <a href={href} aria-label={`Explore ${service.toLowerCase()} painting`} className="grid h-12 w-12 place-items-center border border-white/40 text-[#F6F3EB] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF661C] hover:bg-[#FF661C] hover:text-[#071321] group-hover:border-[#071321]/30 group-hover:text-[#071321]">
+                  <a href={href} aria-label={`Explore ${service.toLowerCase()}`} className="grid h-12 w-12 place-items-center border border-white/40 text-[#F6F3EB] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF661C] hover:bg-[#FF661C] hover:text-[#071321] group-hover:border-[#071321]/30 group-hover:text-[#071321]">
                     <ArrowUpRight aria-hidden="true" size={20} />
                   </a>
                 </dd>
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section id="mobile-wet-abrasive-blasting" aria-labelledby="blasting-title" className="scroll-mt-24 border-y border-white/15 bg-[#0C1E31] text-[#F6F3EB]">
+        <div className="mx-auto grid max-w-[96rem] items-center gap-9 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-24 xl:px-16">
+          <div>
+            <p className="text-xs font-black uppercase tracking-[0.22em] text-[#FF8750]">Twin Cities commercial steel prep</p>
+            <h2 id="blasting-title" className="proof-display mt-4 text-[clamp(2.6rem,5.5vw,5.7rem)] leading-[0.86] tracking-[-0.045em]">Mobile wet abrasive blasting.</h2>
+            <p className="mt-6 max-w-[34rem] text-base leading-7 text-[#C8D7E6]">Remove rust and failing coatings from bollards, gates, railings, and sign supports. Request surface prep only or a written scope that includes primer and repainting.</p>
+            <p className="mt-3 max-w-[34rem] text-sm leading-6 text-[#C8D7E6]">Send photos, dimensions, your city, and your target date. We review access, existing coatings, and containment before quoting.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <PublicCtaLink href="#walkthrough" variant="default" track="abrasive_blasting_quote">Request a blasting quote</PublicCtaLink>
+              <PublicCtaLink href="tel:+16514104196" variant="inverse" icon={null}>Call Anthony</PublicCtaLink>
+            </div>
+          </div>
+          <figure className="border border-white/20">
+            <ResponsiveImage src="/images/site/mobile-wet-abrasive-blasting.webp" alt="Illustration of two green wet abrasive blasting pots in a workshop" width={1440} height={810} className="aspect-video w-full object-cover" />
+            <figcaption className="px-4 py-3 text-xs text-[#C8D7E6]">Equipment illustration based on Sky’s reference photo.</figcaption>
+          </figure>
         </div>
       </section>
 
